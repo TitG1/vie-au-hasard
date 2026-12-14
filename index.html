@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f2e9">
+    <meta name="description" content="Une vie entière, des choix impossibles et des destins à comparer. Joue gratuitement, seul ou avec tes amis.">
+    <title>Vie au hasard — ta vie, tes choix</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍀%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Vie au hasard, accueil">
+          <span class="brand-mark" aria-hidden="true">🍀</span>
+          <span>vie<span class="brand-light">au</span>hasard</span>
+        </a>
+        <span class="header-note"><span class="status-dot"></span> Le futur n'attend que toi</span>
+      </header>
+      <main id="app" class="app-main" aria-live="polite"></main>
+      <footer class="site-footer">
+        <span>Fait avec un peu de chance et beaucoup de choix.</span>
+        <span>Un jeu gratuit · aucune inscription</span>
+      </footer>
+    </div>
+  </body>
+</html>
