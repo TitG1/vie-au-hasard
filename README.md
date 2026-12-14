@@ -1,18 +1,16 @@
-# Vie au hasard
+# SILEX — La dernière extraction
 
-Un jeu de simulation de vie gratuit, en français et jouable dans un navigateur. À travers 12 chapitres pleins de choix improbables, fais évoluer cinq facettes de ta vie : la joie, l'énergie, le savoir, la fortune et les liens.
+Un jeu de tir et d’extraction original, entièrement en 3D à la première personne, jouable directement dans le navigateur. Traverse un avant-poste de recherche abandonné dans les glaces, récupère les quatre noyaux de données, échappe aux drones de sécurité et atteins la zone d’évacuation avant le blizzard.
 
-## Jouer
+**Jouer : https://titg1.github.io/vie-au-hasard/**
 
-Le jeu est publié sur [GitHub Pages](https://titg1.github.io/vie-au-hasard/). Aucun compte ni installation n'est nécessaire.
+## Une expédition, plusieurs façons de jouer
 
-- **Solo** : lance une partie immédiatement. La progression et les jauges sont conservées dans le navigateur pendant la partie.
-- **Entre amis** : crée un salon, partage son code ou son lien, puis lancez vos vies. Jusqu'à six personnes peuvent comparer leur score final.
+- **Solo** : une mission complète avec les mêmes objectifs, des munitions limitées et des drones autonomes.
+- **Coopération en ligne** : crée un salon et partage son code ou son lien. Jusqu’à quatre joueurs peuvent fouiller, se couvrir et s’extraire ensemble.
+- **Déplacements** : WASD ou ZQSD, souris pour regarder, Maj pour sprinter, clic pour tirer, R pour recharger, E pour récupérer un noyau ou évacuer.
+- **Mobile** : joystick tactile, rotation par glissement, boutons de tir, sprint et interaction.
 
-Le multijoueur utilise PeerJS pour établir une connexion directe entre les navigateurs. L'hôte doit garder l'onglet ouvert jusqu'à la fin de la partie. Les salons ne sont pas persistants et aucune progression n'est envoyée à un serveur de jeu.
+Les éléments 3D, l’avant-poste, l’éclairage, les effets de blizzard et les personnages sont construits dans le navigateur. La connexion entre coéquipiers est directe, via PeerJS ; l’hôte garde son onglet ouvert pendant la partie. Les dépendances Three.js et PeerJS sont chargées depuis des CDN publics ; le multijoueur nécessite une connexion Internet.
 
-## Développement
-
-Le jeu est un site statique sans compilation ni dépendances à installer. Ouvre `index.html` dans un navigateur ou sers le dépôt avec un serveur HTTP local. Le script PeerJS est chargé depuis un CDN et n'est nécessaire qu'au multijoueur ; le mode solo ne dépend pas de ce service.
-
-Le workflow `.github/workflows/pages.yml` publie le site sur GitHub Pages après une mise à jour de `main` ou de la branche de travail actuelle, et peut aussi être lancé manuellement depuis l'onglet Actions.
+Le site ne nécessite ni installation ni compte. GitHub Pages publie automatiquement les fichiers statiques depuis la branche `titg1-jeu-navigateur`.

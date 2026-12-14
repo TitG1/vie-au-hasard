@@ -2,29 +2,65 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f2e9">
-    <meta name="description" content="Une vie entière, des choix impossibles et des destins à comparer. Joue gratuitement, seul ou avec tes amis.">
-    <title>Vie au hasard — ta vie, tes choix</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍀%3C/text%3E%3C/svg%3E">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#101921">
+    <meta name="description" content="SILEX — une expédition FPS coopérative dans un avant-poste arctique abandonné. Seul ou entre amis, récupère les noyaux et évacue.">
+    <title>SILEX — La dernière extraction</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231c3440'/%3E%3Cpath d='M50 12 88 50 50 88 12 50z' fill='%2379eddb'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+        }
+      }
+    </script>
     <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-    <script defer src="game.js"></script>
+    <script type="module" src="game.js"></script>
   </head>
   <body>
-    <div class="page-shell">
-      <header class="site-header">
-        <a class="brand" href="./" aria-label="Vie au hasard, accueil">
-          <span class="brand-mark" aria-hidden="true">🍀</span>
-          <span>vie<span class="brand-light">au</span>hasard</span>
-        </a>
-        <span class="header-note"><span class="status-dot"></span> Le futur n'attend que toi</span>
+    <main id="game">
+      <canvas id="world" aria-label="Vue du jeu en 3D"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <header class="masthead">
+        <a class="brand" href="./" aria-label="SILEX, accueil"><span class="brand-symbol">S</span><span>SILEX<span class="brand-divider">/</span><span class="brand-sub">EXPÉDITION 07</span></span></a>
+        <div class="connection"><span class="connection-dot"></span><span id="connection-label">SIGNAL STABLE</span></div>
       </header>
-      <main id="app" class="app-main" aria-live="polite"></main>
-      <footer class="site-footer">
-        <span>Fait avec un peu de chance et beaucoup de choix.</span>
-        <span>Un jeu gratuit · aucune inscription</span>
-      </footer>
-    </div>
+
+      <section id="hud" class="hud" hidden aria-label="Interface de mission">
+        <div class="mission-card glass">
+          <div class="mission-overline">OBJECTIF DE MISSION</div>
+          <div id="objective-title" class="objective-title">Récupérer les noyaux</div>
+          <div class="objective-progress"><span id="core-icons"></span><strong id="core-count">0 / 4</strong></div>
+          <div id="objective-subtitle" class="objective-subtitle">Trouve les balises cyan dans l’avant-poste.</div>
+        </div>
+        <div class="mission-clock glass"><span class="clock-kicker">FENÊTRE D’ÉVACUATION</span><strong id="clock">04:00</strong><span id="clock-caption">LE BLIZZARD APPROCHE</span></div>
+        <div class="squad-card glass"><div class="mission-overline">ESCOUADE <span id="squad-count">01</span></div><div id="squad-list"></div></div>
+        <div class="map-card glass"><canvas id="radar" width="160" height="160" aria-label="Radar de l’avant-poste"></canvas><div class="radar-caption">RADAR · 80 M</div></div>
+        <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+        <div id="hit-marker" class="hit-marker" aria-hidden="true">✦</div>
+        <div class="status-pills"><span class="glass small-pill"><span id="ping-dot" class="connection-dot"></span><span id="room-label">SOLO</span></span>        <button id="sound-toggle" class="glass small-pill" type="button" aria-label="Activer ou couper le son">♫ SON</button><button id="pause-toggle" class="glass small-pill" type="button" aria-label="Mettre en pause">Ⅱ PAUSE</button></div>
+        <div class="bottom-hud">
+          <div class="vitals glass"><span class="vitals-icon">+</span><div class="vital-content"><div class="vital-row"><span>INTÉGRITÉ</span><strong id="health-value">100</strong></div><div class="meter"><i id="health-fill"></i></div></div></div>
+          <div class="weapon glass"><div class="weapon-title"><span>AR-7</span><small>IMPULSION</small></div><div class="ammo"><strong id="ammo-value">18</strong><span>/ 72</span></div><div class="weapon-bottom"><i></i> FUSIL À ARC</div></div>
+          <div class="stamina glass"><span>SPRINT</span><div class="meter"><i id="stamina-fill"></i></div></div>
+        </div>
+        <div id="interact-prompt" class="interact-prompt" hidden><kbd>E</kbd><span>INTERAGIR</span></div>
+        <div class="controls-hint">WASD DÉPLACER <span>·</span> SHIFT SPRINT <span>·</span> CLIC TIRER <span>·</span> R RECHARGER <span>·</span> E INTERAGIR <span>·</span> ÉCHAP PAUSE</div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <div id="damage-flash" class="damage-flash"></div>
+        <div id="touch-controls" class="touch-controls" hidden>
+          <div id="joystick" class="joystick"><div class="joystick-ring"></div><div id="joystick-knob" class="joystick-knob"></div></div>
+          <button id="touch-run" class="touch-action" type="button">SPRINT</button>
+          <button id="touch-use" class="touch-action use-action" type="button">E<br><small>UTILISER</small></button>
+          <button id="touch-fire" class="touch-fire" type="button">TIR</button>
+        </div>
+      </section>
+
+      <section id="overlay" class="overlay">
+        <div id="overlay-content" class="overlay-card"></div>
+      </section>
+      <footer class="footer"><span>© SILEX FIELD SYSTEMS</span><span>ZONE POLAIRE · SECTEUR K-07</span><span>BUILD 0.7.4</span></footer>
+    </main>
   </body>
 </html>
